@@ -457,8 +457,9 @@ private fun DayCell(
             .clip(MaterialTheme.shapes.small)
             .background(shade)
             .semantics { contentDescription = accessibilityLabel }
-            // 当月且非未来日期可进详情：有记录可修改/删除，无记录可补录
-            .clickable(enabled = day.isCurrentMonth && !day.isFuture) { onOpenDay(dateKey) }
+            // 业务要求：日历所有格子均可编辑，相邻月补位格与未来日期也能进详情补录/修改；
+            // 不再限制仅本月历史日期，有记录可改、无记录可补
+            .clickable { onOpenDay(dateKey) }
             .padding(vertical = DAY_CELL_INNER_PADDING),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
